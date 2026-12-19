@@ -14,6 +14,9 @@ window.CONFIG = {
   PASSI_MIN: 3,
   PASSI_MAX: 6,
 
+  // Indirizzo del sito online (usato nel messaggio da condividere e nell'anteprima link).
+  URL_SITO: "https://gabu-debug.github.io/indovinella/",
+
   // Aiuti disponibili ogni giorno.
   AIUTI: 3
 };

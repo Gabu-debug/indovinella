@@ -290,21 +290,43 @@
     return `${h}:${m}:${ss}`;
   }
 
+  function urlSito() {
+    if (/^https?:/.test(location.protocol)) return location.origin + location.pathname.replace(/index\.html$/, "");
+    return CFG.URL_SITO || "";
+  }
+
   function testoCondivisione() {
     const passi = partita.parole.length - 1;
     const par = DISTANZA.get(partita.partenza);
     const righe = [];
     for (let k = 1; k < partita.parole.length; k++) {
       const a = partita.parole[k - 1], b = partita.parole[k];
-      if (k === partita.parole.length - 1) { righe.push("🟫".repeat(L)); continue; }
+      if (k === partita.parole.length - 1) { righe.push("💩".repeat(L)); continue; }
       let r = "";
       for (let i = 0; i < L; i++) r += a[i] !== b[i] ? "🟪" : "⬛";
       righe.push(r);
     }
-    const titolo = modalita === "giorno" ? `${CFG.NOME_GIOCO} #${partita.numero} 🧻` : `${CFG.NOME_GIOCO} (allenamento) 🧻`;
-    const esito = `${passi} mosse (par ${par})${passi <= par ? " ⭐" : ""}`;
-    const aiuti = partita.aiutiUsati ? `\n💡 x${partita.aiutiUsati}` : "";
-    return `${titolo}\n${esito}${aiuti}\n${righe.join("\n")}`;
+    let battuta;
+    if (passi < par) battuta = "🤯 Ho battuto il par, sono un genio della cacca!";
+    else if (passi === par) battuta = "⭐ Percorso perfetto, dritto alla cacca!";
+    else if (passi <= par + 2) battuta = "👏 Missione cacca compiuta!";
+    else battuta = "😅 Giro lungo, ma la cacca l'ho trovata!";
+    if (OBIETTIVO !== "cacca") battuta = battuta.replace(/cacca/g, OBIETTIVO.toUpperCase());
+    const titolo = modalita === "giorno" ? `🧻 ${CFG.NOME_GIOCO} #${partita.numero}` : `🧻 ${CFG.NOME_GIOCO} (allenamento)`;
+    const esito = `${passi} mosse (par ${par})` + (partita.aiutiUsati ? ` · 💡${partita.aiutiUsati}` : "");
+    const link = urlSito();
+    const invito = `Riesci a fare meglio di me? 👇${link ? "\n" + link : ""}`;
+    return `${titolo}\n${battuta}\n${esito}\n\n${righe.join("\n")}\n\n${invito}`;
+  }
+
+  function condividi() {
+    const testo = testoCondivisione();
+    if (navigator.share && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      navigator.share({ text: testo }).catch(() => { /* annullato */ });
+      return;
+    }
+    copia(testo).then(() => avviso("Risultato copiato! Incollalo dove vuoi 📋"))
+      .catch(() => avviso("Impossibile copiare"));
   }
 
   function copia(testo) {
@@ -336,14 +358,12 @@
       <div class="percorso">${partita.parole.join(" → ")}</div>`;
     if (passi > par) html += `<p style="text-align:center;font-size:.9rem">Un percorso più breve:<br><span class="esempio">${ottimale.toUpperCase()}</span></p>`;
     if (modalita === "giorno") html += statisticheHtml();
-    html += `<button class="btn-principale" id="btn-condividi">Condividi risultato 📋</button>`;
+    html += `<button class="btn-principale" id="btn-condividi">Condividi risultato 💩</button>`;
     if (modalita === "giorno") html += `<div class="prossimo">Nuova parola tra <strong id="conto-alla-rovescia">${tempoAlProssimo()}</strong></div>`;
     else html += `<button class="btn-secondario" style="display:block;margin:12px auto 0" id="btn-altra">🔀 Un'altra parola</button>`;
     apriFinestra(html);
 
-    $("btn-condividi").onclick = () => copia(testoCondivisione())
-      .then(() => avviso("Risultato copiato!"))
-      .catch(() => avviso("Impossibile copiare"));
+    $("btn-condividi").onclick = condividi;
     const altra = $("btn-altra");
     if (altra) altra.onclick = () => { chiudiFinestra(); avviaAllenamento(); };
     clearInterval(timerConto);
