@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Indovinella, il gioco di parole quotidiano</title>
+  <meta name="theme-color" content="#1d1a24">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧻</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="logo"><span id="nome-gioco">Indovinella</span> <span class="logo-icona">🧻</span></div>
+    <div class="titolo-giorno" id="titolo-giorno"></div>
+    <div class="azioni">
+      <button class="btn-aiuto" id="btn-aiuto" title="Aiuto: mostra la prossima parola">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2zm2 11.6V16h-4v-2.4l-.43-.3A5 5 0 1 1 14.43 13.3zM9 20h6v1.5a.5.5 0 0 1-.5.5h-5a.5.5 0 0 1-.5-.5z"/></svg>
+        <span class="contatore" id="contatore-aiuti">3</span>
+      </button>
+      <button class="btn-menu" id="btn-menu" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu" hidden>
+    <button data-azione="ieri">Soluzione di ieri</button>
+    <button data-azione="statistiche">Statistiche</button>
+    <button data-azione="allenamento" id="voce-allenamento">Modalità allenamento</button>
+    <button data-azione="regole">Come si gioca</button>
+    <button data-azione="info">Informazioni</button>
+  </nav>
+
+  <main>
+    <div class="obiettivo">Arriva a <strong id="parola-obiettivo"></strong> cambiando una lettera alla volta</div>
+    <div class="info-partita" id="info-partita"></div>
+    <div class="griglia" id="griglia"></div>
+    <div class="comandi-partita">
+      <button class="btn-secondario" id="btn-annulla">↶ Annulla mossa</button>
+      <button class="btn-secondario" id="btn-nuova" hidden>🔀 Nuova parola</button>
+    </div>
+  </main>
+
+  <div class="tastiera" id="tastiera"></div>
+
+  <div class="avviso" id="avviso"></div>
+
+  <div class="sfondo-finestra" id="finestra" hidden>
+    <div class="finestra">
+      <button class="chiudi" id="chiudi-finestra" aria-label="Chiudi">✕</button>
+      <div id="contenuto-finestra"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/parole.js"></script>
+  <script src="js/gioco.js"></script>
+</body>
+</html>

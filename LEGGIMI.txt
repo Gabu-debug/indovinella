@@ -1,0 +1,29 @@
+INDOVINELLA - gioco di parole quotidiano
+========================================
+
+Come aprirlo
+  Fai doppio clic su index.html: si apre nel browser, non serve internet.
+
+Come si gioca
+  Ogni giorno c'è una parola di partenza diversa. Cambiando una lettera
+  alla volta (e scrivendo sempre parole italiane vere) devi arrivare
+  alla parola obiettivo, ora "CACCA". Il "par" è il numero minimo di mosse.
+
+Cambiare la parola obiettivo
+  Apri js/config.js con il Blocco note e cambia la riga:
+      PAROLA_OBIETTIVO: "cacca",
+  Va bene qualsiasi parola italiana di 4, 5 o 6 lettere senza accenti.
+  Le parole di partenza dei vari giorni si ricalcolano da sole.
+  Nello stesso file puoi cambiare il nome del gioco, la data del
+  puzzle n. 1, la difficoltà (PASSI_MIN / PASSI_MAX) e il numero di aiuti.
+
+File
+  index.html      la pagina
+  style.css       grafica
+  js/config.js    impostazioni (parola obiettivo ecc.)
+  js/parole.js    dizionario italiano (fonte: github.com/napolux/paroleitaliane)
+  js/gioco.js     logica del gioco
+
+Metterlo online
+  Basta caricare l'intera cartella su un hosting statico gratuito
+  (es. GitHub Pages, Netlify, Cloudflare Pages).
