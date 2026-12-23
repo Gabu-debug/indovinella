@@ -23,11 +23,14 @@ html, body {
   font-family: "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
 }
 
-body {
+body { margin: 0; }
+
+/* il gioco occupa sempre esattamente lo schermo; il testo di presentazione sta sotto */
+.gioco {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
 }
 
 button { font-family: inherit; cursor: pointer; }
@@ -82,6 +85,7 @@ button { font-family: inherit; cursor: pointer; }
 /* ---------- area di gioco ---------- */
 main {
   flex: 1;
+  min-height: 0;
   display: flex; flex-direction: column; align-items: center;
   padding: 14px 10px;
   overflow-y: auto;
@@ -217,3 +221,15 @@ main {
   .casella { width: 44px; height: 44px; }
   .titolo-giorno { display: none; }
 }
+
+/* ---------- testo di presentazione in fondo alla pagina ---------- */
+.presentazione {
+  max-width: 640px; margin: 24px auto 0; padding: 20px 18px 40px;
+  border-top: 1px solid var(--bordo);
+  color: var(--testo-tenue); font-size: .9rem; line-height: 1.55;
+}
+.presentazione h1 { font-size: 1.15rem; color: var(--testo); margin: 0 0 8px; }
+.presentazione h2 { font-size: 1rem; color: var(--testo); margin: 18px 0 6px; }
+.presentazione p { margin: 0 0 10px; }
+.presentazione strong { color: #d8d0e4; }
+.presentazione .nota { font-size: .78rem; opacity: .8; margin-top: 16px; }

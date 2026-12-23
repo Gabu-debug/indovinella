@@ -3,9 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <title>Indovinella, il gioco di parole quotidiano</title>
+  <title>Indovinella: il Poople italiano, gioco di parole quotidiano gratis</title>
   <meta name="theme-color" content="#1d1a24">
-  <meta name="description" content="Il gioco di parole quotidiano: cambia una lettera alla volta e arriva alla CACCA nel minor numero di mosse. Ogni giorno una nuova parola!">
+  <meta name="description" content="Indovinella è il gioco di parole quotidiano in italiano ispirato a Poople e Wordle: cambia una lettera alla volta e arriva alla CACCA nel minor numero di mosse. Gratis, senza registrazione, una nuova parola ogni giorno.">
+  <meta name="keywords" content="poople italiano, poople in italiano, wordle italiano, gioco di parole, gioco di parole quotidiano, parola del giorno, scala di parole, word ladder italiano, indovina la parola, giochi di parole online gratis, gioco della cacca">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://gabu-debug.github.io/indovinella/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Indovinella",
+    "alternateName": ["Poople italiano", "Indovinella gioco di parole"],
+    "url": "https://gabu-debug.github.io/indovinella/",
+    "image": "https://gabu-debug.github.io/indovinella/anteprima.png",
+    "description": "Gioco di parole quotidiano in italiano ispirato a Poople e Wordle: cambia una lettera alla volta fino ad arrivare alla parola CACCA.",
+    "inLanguage": "it",
+    "applicationCategory": "GameApplication",
+    "genre": "Gioco di parole",
+    "operatingSystem": "Qualsiasi browser",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Indovinella">
   <meta property="og:locale" content="it_IT">
@@ -26,6 +46,7 @@
   <script defer src="https://cloud.umami.is/script.js" data-website-id="2c1affc8-dfa4-4966-8f66-c0d08613909f" data-domains="gabu-debug.github.io"></script>
 </head>
 <body>
+  <div class="gioco">
   <header class="barra">
     <div class="logo"><span id="nome-gioco">Indovinella</span> <span class="logo-icona">🧻</span></div>
     <div class="titolo-giorno" id="titolo-giorno"></div>
@@ -59,6 +80,17 @@
   </div>
 
   <div class="tastiera" id="tastiera"></div>
+  </div>
+
+  <footer class="presentazione">
+    <h1>Indovinella, il Poople italiano</h1>
+    <p><strong>Indovinella</strong> è un gioco di parole quotidiano in italiano, gratis e senza registrazione. Ogni giorno ricevi una nuova parola di partenza e devi arrivare alla parola <strong>CACCA</strong> cambiando <strong>una lettera alla volta</strong>, scrivendo sempre parole italiane vere. Chi ci arriva con meno mosse vince!</p>
+    <h2>Come funziona</h2>
+    <p>È una <em>scala di parole</em> (in inglese <em>word ladder</em>): per esempio PANCA → PACCA → CACCA. Il <strong>par</strong> è il numero minimo di mosse possibile. Hai 3 aiuti al giorno, puoi rimuovere l'ultima mossa o ricominciare da capo, e a fine partita puoi condividere il risultato con gli amici senza svelare le parole.</p>
+    <h2>Se ti piacciono Wordle e Poople</h2>
+    <p>Se cerchi un <strong>Poople in italiano</strong> o un'alternativa a <strong>Wordle italiano</strong>, Indovinella è la sfida giornaliera per te: una parola del giorno, la serie di vittorie e le statistiche salvate nel tuo browser. Funziona su smartphone, tablet e computer.</p>
+    <p class="nota">Indovinella è un progetto indipendente ispirato ai giochi di parole quotidiani. Non è affiliato né collegato a Poople o a Wordle, i cui nomi appartengono ai rispettivi proprietari.</p>
+  </footer>
 
   <div class="avviso" id="avviso"></div>
 

@@ -505,7 +505,6 @@
   $("finestra").addEventListener("click", e => { if (e.target.id === "finestra") chiudiFinestra(); });
 
   // ---------- avvio ----------
-  document.title = `${CFG.NOME_GIOCO}, il gioco di parole quotidiano`;
   $("nome-gioco").textContent = CFG.NOME_GIOCO;
   $("parola-obiettivo").textContent = OBIETTIVO;
   costruisciTastiera();
