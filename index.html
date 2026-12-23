@@ -50,11 +50,13 @@
     <div class="obiettivo">Arriva a <strong id="parola-obiettivo"></strong> cambiando una lettera alla volta</div>
     <div class="info-partita" id="info-partita"></div>
     <div class="griglia" id="griglia"></div>
-    <div class="comandi-partita">
-      <button class="btn-secondario" id="btn-annulla">↶ Annulla mossa</button>
-      <button class="btn-secondario" id="btn-nuova" hidden>🔀 Nuova parola</button>
-    </div>
   </main>
+
+  <div class="barra-comandi" id="barra-comandi">
+    <button class="btn-comando" id="btn-annulla" aria-label="Rimuovi l'ultima mossa">↶ Rimuovi mossa</button>
+    <button class="btn-comando" id="btn-azzera" aria-label="Ricomincia dalla parola di partenza">⟲ Azzera</button>
+    <button class="btn-comando" id="btn-nuova" hidden>🔀 Nuova parola</button>
+  </div>
 
   <div class="tastiera" id="tastiera"></div>
 

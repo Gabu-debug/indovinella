@@ -184,8 +184,9 @@
     const rimasti = CFG.AIUTI - partita.aiutiUsati;
     $("contatore-aiuti").textContent = rimasti;
     $("btn-aiuto").disabled = rimasti <= 0 || partita.finita;
-    $("btn-annulla").disabled = partita.finita || parole.length < 2;
-    $("btn-annulla").style.visibility = (partita.finita || parole.length < 2) ? "hidden" : "visible";
+    const bloccato = partita.finita || parole.length < 2;
+    $("btn-annulla").disabled = bloccato;
+    $("btn-azzera").disabled = bloccato;
     $("btn-nuova").hidden = modalita !== "allenamento";
     $("voce-allenamento").textContent = modalita === "giorno" ? "Modalità allenamento" : "Torna alla sfida del giorno";
 
@@ -258,6 +259,15 @@
     daSuggerimento = false;
     salva();
     disegna();
+  }
+  function azzera() {
+    if (partita.finita || partita.parole.length < 2) return;
+    partita.parole = [partita.partenza];
+    digitato = "";
+    daSuggerimento = false;
+    salva();
+    disegna();
+    avviso("Si riparte da " + partita.partenza.toUpperCase());
   }
   function aiuto() {
     if (partita.finita) return;
@@ -396,7 +406,7 @@
         <li>Ogni parola che scrivi deve essere una <strong>parola italiana valida</strong> di ${L} lettere.</li>
         <li>Il <strong>par</strong> è il numero minimo di mosse possibile: prova a eguagliarlo!</li>
         <li>Se ti blocchi hai ${CFG.AIUTI} <strong>aiuti</strong> 💡 al giorno, che ti suggeriscono la mossa migliore.</li>
-        <li>Puoi annullare l'ultima mossa con ↶.</li>
+        <li>Con <strong>↶ Rimuovi mossa</strong> togli l'ultima parola, con <strong>⟲ Azzera</strong> ricominci dalla parola di partenza.</li>
       </ul>
       <p>Esempio:<br><span class="esempio">${es.join(" → ").toUpperCase()}</span></p>
       <p>Ogni giorno a mezzanotte arriva una nuova parola. Nel menu trovi anche la modalità allenamento per giocare quanto vuoi.</p>
@@ -489,6 +499,7 @@
   });
   $("btn-aiuto").addEventListener("click", aiuto);
   $("btn-annulla").addEventListener("click", annulla);
+  $("btn-azzera").addEventListener("click", azzera);
   $("btn-nuova").addEventListener("click", avviaAllenamento);
   $("chiudi-finestra").addEventListener("click", chiudiFinestra);
   $("finestra").addEventListener("click", e => { if (e.target.id === "finestra") chiudiFinestra(); });
