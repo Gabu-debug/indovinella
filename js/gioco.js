@@ -39,11 +39,25 @@
   })();
 
   // Prossima parola su un percorso più breve verso l'obiettivo (preferisce parole comuni).
+  // Quante parole "rare" ci sono, al minimo, su un percorso più breve da questa parola all'obiettivo.
+  const COSTO_RARE = new Map();
+  function costoRare(parola) {
+    if (parola === OBIETTIVO) return 0;
+    if (COSTO_RARE.has(parola)) return COSTO_RARE.get(parola);
+    const d = DISTANZA.get(parola);
+    let migliore = Infinity;
+    for (const v of vicini(parola)) if (DISTANZA.get(v) === d - 1) migliore = Math.min(migliore, costoRare(v));
+    const costo = (COMUNI.has(parola) ? 0 : 1) + migliore;
+    COSTO_RARE.set(parola, costo);
+    return costo;
+  }
+
+  // Prossima parola su un percorso più breve verso l'obiettivo, scegliendo il percorso con più parole comuni.
   function prossimaMossa(parola) {
     const d = DISTANZA.get(parola);
     if (d === undefined || d === 0) return null;
     const opzioni = vicini(parola).filter(v => DISTANZA.get(v) === d - 1);
-    opzioni.sort((a, b) => (COMUNI.has(b) - COMUNI.has(a)) || a.localeCompare(b));
+    opzioni.sort((a, b) => (costoRare(a) - costoRare(b)) || a.localeCompare(b));
     return opzioni[0] || null;
   }
 
@@ -93,6 +107,8 @@
     return Math.max(1, Math.floor((oggi - inizio) / 86400000) + 1);
   }
   function partenzaDelGiorno(n) {
+    const fissa = CFG.PARTENZE_FISSE && CFG.PARTENZE_FISSE[n];
+    if (fissa && DISTANZA.has(fissa.toLowerCase()) && fissa.toLowerCase() !== OBIETTIVO) return fissa.toLowerCase();
     return CANDIDATE[(n - 1) % CANDIDATE.length];
   }
 
@@ -427,7 +443,7 @@
   function mostraInfo() {
     apriFinestra(`<h2>${CFG.NOME_GIOCO} 🧻</h2>
       <p>Un piccolo gioco di parole quotidiano in italiano: cambia una lettera alla volta fino ad arrivare alla parola segreta.</p>
-      <p>Il dizionario contiene circa ${DIZIONARIO.size.toLocaleString("it-IT")} parole di ${L} lettere (fonte: elenco <em>paroleitaliane</em> su GitHub). Se una parola che conosci non viene accettata, è solo che manca dall'elenco.</p>
+      <p>Il dizionario contiene circa ${DIZIONARIO.size.toLocaleString("it-IT")} parole di ${L} lettere (fonte: dizionario italiano di LibreOffice). Se una parola che conosci non viene accettata, è solo che manca dall'elenco.</p>
       <p>I tuoi progressi e le statistiche restano salvati solo in questo browser.</p>`);
   }
 

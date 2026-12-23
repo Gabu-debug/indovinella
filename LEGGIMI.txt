@@ -21,7 +21,7 @@ File
   index.html      la pagina
   style.css       grafica
   js/config.js    impostazioni (parola obiettivo ecc.)
-  js/parole.js    dizionario italiano (fonte: github.com/napolux/paroleitaliane)
+  js/parole.js    dizionario italiano (fonte: dizionario Hunspell it_IT di LibreOffice, GPL-3)
   js/gioco.js     logica del gioco
 
 Metterlo online

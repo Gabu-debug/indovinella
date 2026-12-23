@@ -17,6 +17,10 @@ window.CONFIG = {
   // Indirizzo del sito online (usato nel messaggio da condividere e nell'anteprima link).
   URL_SITO: "https://gabu-debug.github.io/indovinella/",
 
+  // Parole di partenza scelte a mano per giorni precisi (numero del puzzle: parola).
+  // I giorni non elencati vengono scelti in automatico.
+  PARTENZE_FISSE: { 1: "birra", 2: "falce", 3: "liete", 4: "pungo", 5: "aiuta" },
+
   // Aiuti disponibili ogni giorno.
   AIUTI: 3
 };
